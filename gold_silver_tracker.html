@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osool Gold Bahrain - Delmon Gate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(21, 101, 192, 0.3);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #fff;
+            font-size: 1.2em;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .currency-selector {
+            margin: 20px 0;
+        }
+
+        .currency-selector select {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #ffd700;
+            color: #0d47a1;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            outline: none;
+            font-weight: 600;
+        }
+
+        .currency-selector select option {
+            background: #fff;
+            color: #0d47a1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(21, 101, 192, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(21, 101, 192, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #0d47a1;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .price-display {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 15px;
+        }
+
+        .price-label {
+            font-size: 0.95em;
+            color: #0d47a1;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .price-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #0d47a1;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .price-change {
+            font-size: 1em;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .price-change.positive {
+            color: #2e7d32;
+        }
+
+        .price-change.negative {
+            color: #c62828;
+        }
+
+        .bars-section {
+            margin-top: 40px;
+        }
+
+        .bars-title {
+            font-size: 1.8em;
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .bars-table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .bars-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bars-table th {
+            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+            color: #ffd700;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .bars-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid rgba(21, 101, 192, 0.1);
+            color: #0d47a1;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .bars-table tr:hover {
+            background: rgba(21, 101, 192, 0.05);
+        }
+
+        .bars-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .weight-cell {
+            font-weight: 700;
+            color: #1565c0;
+        }
+
+        .price-cell {
+            font-weight: 700;
+            color: #0d47a1;
+            font-size: 1.1em;
+        }
+
+        .highlight-row {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .update-info {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            color: #0d47a1;
+            font-size: 0.95em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2em;
+            color: #0d47a1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .error {
+            text-align: center;
+            padding: 20px;
+            background: rgba(248, 113, 113, 0.15);
+            border: 2px solid rgba(248, 113, 113, 0.3);
+            border-radius: 15px;
+            color: #c62828;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .updating {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .bars-table {
+                overflow-x: auto;
+            }
+            
+            .bars-table table {
+                min-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 Osool Gold Bahrain - Delmon Gate</h1>
+            <p class="subtitle">Live Precious Metals Prices • Updated Every 60 Seconds</p>
+            
+            <div class="currency-selector">
+                <select id="currencySelect" onchange="updateCurrency()">
+                    <option value="BHD" selected>BHD (BD)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="AED">AED (د.إ)</option>
+                    <option value="SAR">SAR (﷼)</option>
+                </select>
+            </div>
+        </header>
+
+        <div id="content">
+            <div class="loading">⏳ Loading live market data...</div>
+        </div>
+
+        <div id="barsContent"></div>
+
+        <div class="update-info">
+            <p style="font-weight: 600; font-size: 1.05em;">Last Updated: <span id="lastUpdate">--:--:--</span></p>
+            <p style="margin-top: 8px; font-size: 0.9em;">Real-time data powered by GoldAPI</p>
+        </div>
+    </div>
+
+    <script>
+        let currentCurrency = 'BHD';
+        let pricesData = null;
+        let updateInterval;
+
+        const API_KEY = 'goldapi-3rkwsmg839cr8-io';
+        const CURRENCIES = {
+            'USD': '$',
+            'EUR': '€',
+            'GBP': '£',
+            'BHD': 'BD',
+            'AED': 'د.إ',
+            'SAR': '﷼'
+        };
+
+        const GOLD_BAR_WEIGHTS = [1, 2.5, 5, 10, 15.552, 20, 31.1, 50, 100, 116.64, 250, 500, 1000];
+        const SILVER_BAR_WEIGHTS = [1000];
+
+        async function fetchPrices() {
+            try {
+                const goldResponse = await fetch(`https://www.goldapi.io/api/XAU${currentCurrency}`, {
+                    headers: {
+                        'x-access-token': API_KEY
+                    }
+                });
+
+                if (!goldResponse.ok) {
+                    throw new Error('API request failed');
+                }
+
+                const goldData = await goldResponse.json();
+
+                const silverResponse = await fetch(`https://www.goldapi.io/api/XAG${currentCurrency}`, {
+                    headers: {
+                        'x-access-token': API_KEY
+                    }
+                });
+
+                const silverData = await silverResponse.json();
+
+                pricesData = {
+                    gold: goldData,
+                    silver: silverData
+                };
+
+                displayPrices();
+                displayBars();
+                updateLastUpdateTime();
+            } catch (error) {
+                console.error('Error fetching prices:', error);
+                displayError();
+            }
+        }
+
+        function displayPrices() {
+            if (!pricesData) return;
+
+            const symbol = CURRENCIES[currentCurrency];
+            const gold = pricesData.gold;
+            const silver = pricesData.silver;
+
+            const content = document.getElementById('content');
+            content.innerHTML = `
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">💰 GOLD PRICES (${currentCurrency})</div>
+                        <div class="price-display">
+                            <div class="price-label">Gold per Troy Ounce</div>
+                            <div class="price-value">${symbol}${gold.price.toFixed(2)}</div>
+                            <div class="price-change ${gold.ch >= 0 ? 'positive' : 'negative'}">
+                                ${gold.ch >= 0 ? '▲' : '▼'} ${Math.abs(gold.ch).toFixed(2)} (${Math.abs(gold.chp).toFixed(2)}%)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">⚪ SILVER PRICES</div>
+                        <div class="price-display">
+                            <div class="price-label">Silver per Troy Ounce</div>
+                            <div class="price-value">${symbol}${silver.price.toFixed(2)}</div>
+                            <div class="price-change ${silver.ch >= 0 ? 'positive' : 'negative'}">
+                                ${silver.ch >= 0 ? '▲' : '▼'} ${Math.abs(silver.ch).toFixed(2)} (${Math.abs(silver.chp).toFixed(2)}%)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayBars() {
+            if (!pricesData) return;
+
+            const symbol = CURRENCIES[currentCurrency];
+            const goldPricePerGram = pricesData.gold.price / 31.1035;
+            const silverPricePerGram = pricesData.silver.price / 31.1035;
+
+            let goldBarsHTML = `
+                <div class="bars-section">
+                    <div class="bars-title">💎 Gold Bar Prices (24K)</div>
+                    <div class="bars-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Weight</th>
+                                    <th>Price (${currentCurrency})</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+
+            GOLD_BAR_WEIGHTS.forEach((weight, index) => {
+                const price = (goldPricePerGram * weight).toFixed(2);
+                const rowClass = (weight === 31.1 || weight === 100 || weight === 1000) ? 'highlight-row' : '';
+                const description = getWeightDescription(weight);
+                
+                goldBarsHTML += `
+                    <tr class="${rowClass}">
+                        <td class="weight-cell">${weight}g</td>
+                        <td class="price-cell">${symbol}${parseFloat(price).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                        <td>${description}</td>
+                    </tr>
+                `;
+            });
+
+            goldBarsHTML += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            let silverBarsHTML = `
+                <div class="bars-section">
+                    <div class="bars-title">⚪ Silver Bar Prices</div>
+                    <div class="bars-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Weight</th>
+                                    <th>Price (${currentCurrency})</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+
+            SILVER_BAR_WEIGHTS.forEach(weight => {
+                const price = (silverPricePerGram * weight).toFixed(2);
+                
+                silverBarsHTML += `
+                    <tr class="highlight-row">
+                        <td class="weight-cell">${weight}g</td>
+                        <td class="price-cell">${symbol}${parseFloat(price).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                        <td>1 Kilogram Silver Bar</td>
+                    </tr>
+                `;
+            });
+
+            silverBarsHTML += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('barsContent').innerHTML = goldBarsHTML + silverBarsHTML;
+        }
+
+        function getWeightDescription(weight) {
+            const descriptions = {
+                1: 'Small Investment Bar',
+                2.5: 'Compact Bar',
+                5: 'Standard Small Bar',
+                10: 'Popular Investment Size',
+                15.552: 'Half Troy Ounce (Tola)',
+                20: 'Medium Investment Bar',
+                31.1: 'One Troy Ounce (Standard)',
+                50: 'Large Investment Bar',
+                100: 'Premium Investment Bar',
+                116.64: 'Special Size Bar',
+                250: 'Quarter Kilogram',
+                500: 'Half Kilogram',
+                1000: 'One Kilogram (1 KG)'
+            };
+            return descriptions[weight] || 'Investment Bar';
+        }
+
+        function displayError() {
+            const content = document.getElementById('content');
+            content.innerHTML = `
+                <div class="error">
+                    <p style="font-size: 1.2em; font-weight: 700;">⚠️ Unable to Fetch Current Prices</p>
+                    <p style="margin-top: 10px;">Please check your internet connection or try again later</p>
+                    <p style="margin-top: 5px; font-size: 0.9em;">If the problem persists, the API key may need verification</p>
+                </div>
+            `;
+        }
+
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: true 
+            });
+            document.getElementById('lastUpdate').textContent = timeString;
+        }
+
+        function updateCurrency() {
+            const select = document.getElementById('currencySelect');
+            currentCurrency = select.value;
+            const content = document.getElementById('content');
+            content.innerHTML = '<div class="loading">⏳ Loading prices in ' + currentCurrency + '...</div>';
+            fetchPrices();
+        }
+
+        // Initialize
+        fetchPrices();
+
+        // Auto-update every 60 seconds
+        updateInterval = setInterval(() => {
+            const content = document.getElementById('content');
+            content.classList.add('updating');
+            fetchPrices();
+            setTimeout(() => {
+                content.classList.remove('updating');
+            }, 1000);
+        }, 60000);
+    </script>
+</body>
+</html>
